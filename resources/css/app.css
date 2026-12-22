@@ -485,18 +485,12 @@ button:disabled {
 .food-card.is-sold-out .food-card-rating,
 .food-card.is-sold-out .food-card-price,
 .food-card.is-sold-out .food-card-availability,
-.food-card.is-sold-out .food-card-eta,
-.food-card.is-sold-out .food-card-fact {
+.food-card.is-sold-out .food-card-eta {
     color: #858a83;
 }
 
-.food-card.is-sold-out .food-card-fact {
-    background: #e8eae7;
-}
-
-.food-card.is-low-stock .food-card-fact:first-child {
-    background: #fbf3e5;
-    color: #99681d;
+.food-card.is-sold-out .food-card-bottom {
+    border-top-color: #e1e3df;
 }
 
 .food-card.is-sold-out .mini-button,
@@ -558,32 +552,16 @@ button:disabled {
     white-space: nowrap;
 }
 
-.food-card-seller {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+.food-card-seller,
+.food-card-availability,
+.food-card-eta {
     overflow: hidden;
-    margin: 5px 0 0;
-    color: #646d64;
+    margin: 0;
+    color: #81847d;
     font-size: 10px;
-    white-space: nowrap;
-}
-
-.food-card-seller svg {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.6;
-}
-
-.food-card-seller span {
-    overflow: hidden;
-    font-weight: 600;
+    line-height: 1.55;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .food-card-rating,
@@ -624,58 +602,19 @@ button:disabled {
     white-space: nowrap;
 }
 
-.food-card-meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin-top: 11px;
-}
-
-.food-card-fact {
+.food-card-bottom {
     display: flex;
-    min-width: 0;
     align-items: center;
+    justify-content: space-between;
     gap: 6px;
-    padding: 7px;
-    border-radius: 9px;
-    background: #eff4ef;
-    color: #416148;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0eb;
 }
 
-.food-card-fact > svg {
-    width: 15px;
-    height: 15px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.5;
-}
-
-.food-card-fact > span {
-    display: grid;
-    min-width: 0;
-    gap: 2px;
-}
-
-.food-card-fact small {
-    color: #818a80;
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    line-height: 1.1;
-}
-
-.food-card-availability,
-.food-card-eta {
-    overflow: hidden;
-    color: inherit;
-    font-size: 9px;
-    font-weight: 700;
-    line-height: 1.25;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.food-card-bottom .food-card-availability {
+    max-width: 120px;
+    white-space: normal;
 }
 
 .mini-button {
@@ -1958,6 +1897,65 @@ button:disabled {
     min-height: 37px;
 }
 
+.edit-profile-screen {
+    max-width: 800px;
+    min-height: calc(100dvh - 68px);
+    margin-inline: auto;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
+
+.edit-profile-heading {
+    margin-bottom: 18px;
+}
+
+.edit-profile-heading .page-title {
+    margin-bottom: 4px;
+    font-size: 20px;
+}
+
+.edit-profile-heading .page-subtitle {
+    font-size: 12px;
+}
+
+.edit-profile-form {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    padding: 18px;
+    border: 1px solid #eceae4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgb(34 40 33 / 4%);
+}
+
+.edit-profile-fields {
+    display: grid;
+    gap: 16px;
+}
+
+.edit-profile-field {
+    display: grid;
+    gap: 7px;
+}
+
+.edit-profile-field .section-label {
+    margin: 0;
+    font-size: 12px;
+}
+
+.edit-profile-field .form-input {
+    min-height: 48px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.edit-profile-action .primary-button {
+    display: flex;
+    width: min(100%, 680px);
+    margin-inline: auto;
+}
+
 .profile-screen {
     padding-top: 15px;
 }
@@ -2347,6 +2345,9 @@ button:disabled {
         font-size: 7px;
     }
 
+    .food-card-bottom .food-card-availability {
+        max-width: 75px;
+    }
 }
 
 @media (min-width: 720px) {
@@ -2382,6 +2383,42 @@ button:disabled {
 
     .screen {
         padding: 26px 38px 38px;
+    }
+
+    .edit-profile-screen {
+        min-height: calc(100dvh - 76px);
+        padding: 40px 38px calc(132px + env(safe-area-inset-bottom));
+    }
+
+    .edit-profile-heading {
+        max-width: 680px;
+        margin: 0 auto 22px;
+    }
+
+    .edit-profile-heading .page-title {
+        font-size: 28px;
+    }
+
+    .edit-profile-heading .page-subtitle {
+        font-size: 14px;
+    }
+
+    .edit-profile-form {
+        padding: 26px;
+        border-radius: 18px;
+    }
+
+    .edit-profile-fields {
+        gap: 20px;
+    }
+
+    .edit-profile-field .section-label {
+        font-size: 13px;
+    }
+
+    .edit-profile-field .form-input {
+        min-height: 52px;
+        font-size: 15px;
     }
 
     .screen-home {
@@ -2461,7 +2498,9 @@ button:disabled {
         font-size: 15px;
     }
 
-    .food-card-seller {
+    .food-card-seller,
+    .food-card-availability,
+    .food-card-eta {
         font-size: 11px;
     }
 
@@ -2473,24 +2512,8 @@ button:disabled {
         font-size: 16px;
     }
 
-    .food-card-fact {
-        gap: 8px;
-        padding: 9px;
-        border-radius: 10px;
-    }
-
-    .food-card-fact > svg {
-        width: 17px;
-        height: 17px;
-    }
-
-    .food-card-fact small {
-        font-size: 8px;
-    }
-
-    .food-card-availability,
-    .food-card-eta {
-        font-size: 10px;
+    .food-card-bottom {
+        min-height: 36px;
     }
 
     .bottom-nav,
@@ -2658,6 +2681,10 @@ button:disabled {
         border-top: 1px solid #e8e7e1;
         border-radius: 0;
         box-shadow: 0 -6px 24px rgb(35 43 35 / 6%);
+    }
+
+    .edit-profile-action {
+        padding: 12px 38px calc(12px + env(safe-area-inset-bottom));
     }
 
     .sticky-bottom-action {
@@ -3033,6 +3060,20 @@ button:disabled {
 
     .profile-screen {
         grid-template-columns: 260px minmax(300px, 1fr);
+    }
+
+    .edit-profile-screen {
+        max-width: 900px;
+        padding-top: 48px;
+    }
+
+    .edit-profile-form {
+        max-width: 720px;
+        padding: 32px;
+    }
+
+    .edit-profile-action .primary-button {
+        max-width: 720px;
     }
 
     .screen:has(.payment-card) {

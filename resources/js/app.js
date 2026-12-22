@@ -533,30 +533,24 @@ function bottomNav(activeTab) {
 function menuCard(item) {
     const stock = remainingStock(item.id);
     const soldOut = stock === 0;
-    const stockClass = stock > 0 && stock <= 3 ? ' is-low-stock' : '';
+    const availability = stock > 0 ? `${stock} porsi tersedia` : 'Habis';
 
     return `
-        <article class="food-card${soldOut ? ' is-sold-out' : stockClass}">
+        <article class="food-card${soldOut ? ' is-sold-out' : ''}">
             <button class="food-card-image-button" type="button" data-item="${item.id}" aria-label="Lihat ${escapeHtml(item.name)}">
                 <img src="${item.image}" alt="${escapeHtml(item.imageAlt)}" loading="lazy">
                 <span class="menu-image-badge${soldOut ? ' is-sold-out' : ''}">${soldOut ? 'Stok habis' : 'Menu tersedia'}</span>
             </button>
             <h3 class="food-card-name">${escapeHtml(item.name)}</h3>
-            <p class="food-card-seller"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5 4.5 3h11L17 8.5M4 8.5V17h12V8.5M2.5 8.5h15M8 17v-5h4v5"/></svg><span>${escapeHtml(item.seller)}</span></p>
+            <p class="food-card-seller">${escapeHtml(item.seller)}</p>
             <div class="food-card-rating">${ratingSummary(item)}</div>
             <div class="food-card-price-row">
                 <span class="food-card-price">${rupiah(item.price)}</span>
                 <button class="mini-button" type="button" data-item="${item.id}">Lihat menu</button>
             </div>
-            <div class="food-card-meta">
-                <span class="food-card-fact">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v11H3zM6 3.5v4M14 3.5v4M3 9h14"/></svg>
-                    <span><small>PORSI</small><strong class="food-card-availability">${stock > 0 ? `${stock} tersedia` : 'Habis'}</strong></span>
-                </span>
-                <span class="food-card-fact">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg>
-                    <span><small>WAKTU SIAP</small><strong class="food-card-eta">${stock > 0 ? `± ${item.eta} mnt` : 'Tidak tersedia'}</strong></span>
-                </span>
+            <div class="food-card-bottom">
+                <p class="food-card-availability">${availability}</p>
+                <p class="food-card-eta">${stock > 0 ? `Siap ± ${item.eta} menit` : 'Belum bisa dipesan'}</p>
             </div>
         </article>
     `;
@@ -801,8 +795,8 @@ function renderSuccess() {
 }
 
 function orderProgress(status) {
-    const steps = ['Diproses', 'Siap diambil', 'Selesai'];
-    const activeIndex = steps.indexOf(status);
+    const steps = ['Diproses', 'Selesai'];
+    const activeIndex = status === 'Selesai' ? 1 : 0;
 
     return `<div class="progress-track">${steps.map((step, index) => `
         <div class="progress-segment${index <= activeIndex ? ' is-done' : ''}">${step}</div>
@@ -894,7 +888,6 @@ function renderOrders() {
     const filters = [
         ['Semua', state.orders.length],
         ['Diproses', state.orders.filter((order) => order.status === 'Diproses').length],
-        ['Siap diambil', state.orders.filter((order) => order.status === 'Siap diambil').length],
         ['Selesai', completedCount],
     ];
 
@@ -1026,14 +1019,23 @@ function renderProfile() {
 function renderEditProfile() {
     return `
         ${topbar('Edit Profil', { back: true })}
-        <section class="screen">
-            <h1 class="page-title">Edit Profil</h1>
-            <form id="profile-form">
-                <label class="section-label" for="profile-name">Nama lengkap</label>
-                <input class="form-input" id="profile-name" name="name" value="${escapeHtml(state.profile.name)}" maxlength="70" required>
-                <label class="section-label" for="profile-phone">Nomor telepon</label>
-                <input class="form-input" id="profile-phone" name="phone" type="tel" value="${escapeHtml(state.profile.phone)}" maxlength="24" placeholder="08xxxxxxxxxx">
-                <div class="sticky-bottom-action"><button class="primary-button full-width" type="submit">Simpan perubahan</button></div>
+        <section class="screen edit-profile-screen">
+            <header class="edit-profile-heading">
+                <h1 class="page-title">Edit Profil</h1>
+                <p class="page-subtitle">Perbarui informasi profilmu di sini.</p>
+            </header>
+            <form class="edit-profile-form" id="profile-form">
+                <div class="edit-profile-fields">
+                    <div class="edit-profile-field">
+                        <label class="section-label" for="profile-name">Nama lengkap</label>
+                        <input class="form-input" id="profile-name" name="name" value="${escapeHtml(state.profile.name)}" maxlength="70" autocomplete="name" required>
+                    </div>
+                    <div class="edit-profile-field">
+                        <label class="section-label" for="profile-phone">Nomor telepon</label>
+                        <input class="form-input" id="profile-phone" name="phone" type="tel" value="${escapeHtml(state.profile.phone)}" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+                    </div>
+                </div>
+                <div class="sticky-bottom-action edit-profile-action"><button class="primary-button full-width" type="submit">Simpan perubahan</button></div>
             </form>
         </section>
     `;
