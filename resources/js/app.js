@@ -28,7 +28,7 @@ const menuItems = [
         stock: 5,
         eta: 12,
         description: 'Mi dengan ayam berbumbu dan sawi.',
-        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=85',
+        image: '/images/menu/mie ayam.jpg',
         imageAlt: 'Semangkuk mie dengan ayam dan sayuran',
         reviewName: 'Raka',
         review: 'Ayamnya gurih dan porsinya pas.',
@@ -88,7 +88,7 @@ const menuItems = [
         stock: 8,
         eta: 5,
         description: 'Risol renyah isi mayo, telur, dan daging asap.',
-        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85',
+        image: '/images/menu/risol.jpg',
         imageAlt: 'Camilan goreng renyah',
         reviewName: 'Naya',
         review: 'Kulitnya renyah, isiannya lembut.',
@@ -97,6 +97,126 @@ const menuItems = [
             label: 'Pilihan saus',
             options: ['Saus normal', 'Saus terpisah', 'Mayo ekstra'],
             default: 'Saus normal',
+        },
+    },
+    {
+        id: 'gado-gado',
+        name: 'Gado-Gado',
+        seller: 'Kantin Bu Sari',
+        category: 'Makanan',
+        price: 14000,
+        stock: 7,
+        eta: 10,
+        description: 'Sayuran segar, tahu, dan telur dengan bumbu kacang.',
+        image: '/images/menu/gado.jpg',
+        imageAlt: 'Semangkuk sayuran segar dengan pelengkap',
+        reviewName: 'Ayu',
+        review: 'Sayurannya segar dan bumbu kacangnya mantap.',
+        rating: 5,
+        customization: {
+            label: 'Level pedas',
+            options: ['Tidak pedas', 'Sedang', 'Pedas'],
+            default: 'Sedang',
+        },
+    },
+    {
+        id: 'sate-ayam',
+        name: 'Sate Ayam',
+        seller: 'Warung Pak Joko',
+        category: 'Makanan',
+        price: 18000,
+        stock: 6,
+        eta: 15,
+        description: 'Sate ayam bakar dengan bumbu kacang dan lontong.',
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=85',
+        imageAlt: 'Hidangan sate bakar dengan pelengkap',
+        reviewName: 'Bima',
+        review: 'Bumbunya gurih dan sate dibakar pas.',
+        rating: 5,
+        customization: {
+            label: 'Pilihan sambal',
+            options: ['Tanpa sambal', 'Sambal sedikit', 'Sambal banyak'],
+            default: 'Sambal sedikit',
+        },
+    },
+    {
+        id: 'lumpia-sayur',
+        name: 'Lumpia Sayur',
+        seller: 'Warung Camilan',
+        category: 'Snack',
+        price: 7000,
+        stock: 9,
+        eta: 5,
+        description: 'Lumpia renyah dengan isian sayur dan saus cocol.',
+        image: '/images/menu/lumpia.webp',
+        imageAlt: 'Lumpia goreng renyah',
+        reviewName: 'Nina',
+        review: 'Renyah dan enak buat camilan sore.',
+        rating: 4,
+        customization: {
+            label: 'Pilihan saus',
+            options: ['Saus normal', 'Saus terpisah', 'Tanpa saus'],
+            default: 'Saus normal',
+        },
+    },
+    {
+        id: 'roti-bakar',
+        name: 'Roti Bakar Cokelat',
+        seller: 'Kedai Senja',
+        category: 'Snack',
+        price: 12000,
+        stock: 5,
+        eta: 8,
+        description: 'Roti panggang hangat dengan isian cokelat lumer.',
+        image: '/images/menu/roti-bakar.jpg',
+        imageAlt: 'Roti panggang hangat',
+        reviewName: 'Dita',
+        review: 'Cokelatnya banyak dan rotinya masih hangat.',
+        rating: 5,
+        customization: {
+            label: 'Tambahan topping',
+            options: ['Tanpa topping', 'Keju', 'Pisang'],
+            default: 'Tanpa topping',
+        },
+    },
+    {
+        id: 'kopi-susu',
+        name: 'Kopi Susu Gula Aren',
+        seller: 'Kedai Segar',
+        category: 'Minuman',
+        price: 10000,
+        stock: 8,
+        eta: 5,
+        description: 'Kopi susu dingin dengan manis gula aren.',
+        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85',
+        imageAlt: 'Segelas kopi susu dingin',
+        reviewName: 'Rafi',
+        review: 'Kopinya ringan, manisnya pas.',
+        rating: 5,
+        customization: {
+            label: 'Pilihan es',
+            options: ['Pakai es', 'Es sedikit', 'Tanpa es'],
+            default: 'Pakai es',
+        },
+    },
+    {
+        id: 'jus-alpukat',
+        name: 'Jus Alpukat',
+        seller: 'Kedai Segar',
+        category: 'Minuman',
+        price: 9000,
+        stock: 0,
+        eta: 5,
+        description: 'Jus alpukat lembut yang dibuat saat dipesan.',
+        image: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=800&q=85',
+        imageAlt: 'Segelas jus buah segar',
+        reviewName: 'Ayu',
+        review: 'Teksturnya lembut dan tidak terlalu manis.',
+        rating: 4,
+        customization: {
+            label: 'Pilihan gula',
+            options: ['Normal', 'Sedikit', 'Tanpa gula'],
+            default: 'Normal',
         },
     },
 ];
@@ -271,6 +391,21 @@ function itemCartQuantity(itemId) {
     ), 0);
 }
 
+function remainingStock(itemId) {
+    const item = getMenuItem(itemId);
+    if (!item) {
+        return 0;
+    }
+
+    const soldQuantity = state.orders.reduce((total, order) => (
+        total + order.items.reduce((orderTotal, entry) => (
+            entry.id === itemId ? orderTotal + entry.quantity : orderTotal
+        ), 0)
+    ), 0);
+
+    return Math.max(0, item.stock - soldQuantity);
+}
+
 function cartCount() {
     return Object.values(state.cart).reduce((sum, quantity) => sum + quantity, 0);
 }
@@ -396,24 +531,32 @@ function bottomNav(activeTab) {
 }
 
 function menuCard(item) {
-    const availability = item.stock > 0 ? `${item.stock} porsi tersedia` : 'Habis';
+    const stock = remainingStock(item.id);
+    const soldOut = stock === 0;
+    const stockClass = stock > 0 && stock <= 3 ? ' is-low-stock' : '';
 
     return `
-        <article class="food-card">
+        <article class="food-card${soldOut ? ' is-sold-out' : stockClass}">
             <button class="food-card-image-button" type="button" data-item="${item.id}" aria-label="Lihat ${escapeHtml(item.name)}">
                 <img src="${item.image}" alt="${escapeHtml(item.imageAlt)}" loading="lazy">
-                <span class="menu-image-badge${item.stock === 0 ? ' is-sold-out' : ''}">${item.stock > 0 ? 'Menu tersedia' : 'Segera hadir'}</span>
+                <span class="menu-image-badge${soldOut ? ' is-sold-out' : ''}">${soldOut ? 'Stok habis' : 'Menu tersedia'}</span>
             </button>
             <h3 class="food-card-name">${escapeHtml(item.name)}</h3>
-            <p class="food-card-seller">${escapeHtml(item.seller)}</p>
+            <p class="food-card-seller"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5 4.5 3h11L17 8.5M4 8.5V17h12V8.5M2.5 8.5h15M8 17v-5h4v5"/></svg><span>${escapeHtml(item.seller)}</span></p>
             <div class="food-card-rating">${ratingSummary(item)}</div>
             <div class="food-card-price-row">
                 <span class="food-card-price">${rupiah(item.price)}</span>
                 <button class="mini-button" type="button" data-item="${item.id}">Lihat menu</button>
             </div>
-            <div class="food-card-bottom">
-                <p class="food-card-availability">${availability}</p>
-                <p class="food-card-eta">${item.stock > 0 ? `Siap ± ${item.eta} menit` : 'Belum bisa dipesan'}</p>
+            <div class="food-card-meta">
+                <span class="food-card-fact">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v11H3zM6 3.5v4M14 3.5v4M3 9h14"/></svg>
+                    <span><small>PORSI</small><strong class="food-card-availability">${stock > 0 ? `${stock} tersedia` : 'Habis'}</strong></span>
+                </span>
+                <span class="food-card-fact">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg>
+                    <span><small>WAKTU SIAP</small><strong class="food-card-eta">${stock > 0 ? `± ${item.eta} mnt` : 'Tidak tersedia'}</strong></span>
+                </span>
             </div>
         </article>
     `;
@@ -467,6 +610,7 @@ function renderDetail() {
     const rating = menuRating(item);
     const currentQuantity = state.selectedQuantity;
     const cartQuantity = itemCartQuantity(item.id);
+    const stock = remainingStock(item.id);
     const customization = item.customization;
 
     return `
@@ -474,8 +618,8 @@ function renderDetail() {
         <section class="screen">
             <img class="detail-image" src="${item.image}" alt="${escapeHtml(item.imageAlt)}">
             <div class="detail-heading-row"><div><h1>${escapeHtml(item.name)}</h1><div class="detail-rating">${ratingSummary(item)}</div></div><span class="detail-price">${rupiah(item.price)}</span></div>
-            <p class="detail-description">${escapeHtml(item.seller)} · sisa ${item.stock}<br>${escapeHtml(item.description)}</p>
-            <p class="detail-meta">${item.stock > 0 ? `${item.stock} antrean · siap ± ${item.eta} menit` : 'Menu sedang habis'}</p>
+            <p class="detail-description">${escapeHtml(item.seller)} · sisa ${stock}<br>${escapeHtml(item.description)}</p>
+            <p class="detail-meta">${stock > 0 ? `${stock} porsi tersedia · siap ± ${item.eta} menit` : 'Menu sedang habis'}</p>
             ${customization ? `
                 <span class="section-label">${escapeHtml(customization.label)}</span>
                 <div class="spice-options" role="group" aria-label="${escapeHtml(customization.label)}">${customization.options.map((option) => `<button class="spice-option${state.selectedOption === option ? ' is-selected' : ''}" type="button" data-customization="${escapeHtml(option)}" aria-pressed="${state.selectedOption === option}">${escapeHtml(option)}</button>`).join('')}</div>
@@ -495,15 +639,17 @@ function renderDetail() {
             <div class="quantity-stepper">
                 <button type="button" data-action="quick-remove" aria-label="Kurangi satu" ${currentQuantity === 0 ? 'disabled' : ''}>−</button>
                 <span aria-live="polite">${currentQuantity}</span>
-                <button type="button" data-action="quick-add" aria-label="Tambah satu" ${cartQuantity + currentQuantity >= item.stock ? 'disabled' : ''}>＋</button>
+                <button type="button" data-action="quick-add" aria-label="Tambah satu" ${cartQuantity + currentQuantity >= stock ? 'disabled' : ''}>＋</button>
             </div>
-            <button class="primary-button${currentQuantity >= 1 ? ' is-ready' : ''}" type="button" data-action="add-detail" ${item.stock === 0 || cartQuantity >= item.stock ? 'disabled' : ''}>Tambah ke keranjang</button>
+            <button class="primary-button${currentQuantity >= 1 ? ' is-ready' : ''}" type="button" data-action="add-detail" ${stock === 0 || cartQuantity >= stock ? 'disabled' : ''}>Tambah ke keranjang</button>
         </div>
     `;
 }
 
 function cartItemMarkup(item) {
     const options = [item.customization, item.note].filter(Boolean).join(' · ');
+    const cartQuantity = itemCartQuantity(item.id);
+    const stock = remainingStock(item.id);
 
     return `
         <div class="cart-item">
@@ -524,7 +670,7 @@ function cartItemMarkup(item) {
                 <div class="quantity-stepper">
                     <button type="button" data-quantity="-1" data-id="${item.lineId}" aria-label="Kurangi">−</button>
                     <span>${item.quantity}</span>
-                    <button type="button" data-quantity="1" data-id="${item.lineId}" aria-label="Tambah">＋</button>
+                    <button type="button" data-quantity="1" data-id="${item.lineId}" aria-label="Tambah" ${cartQuantity >= stock ? 'disabled' : ''}>＋</button>
                 </div>
             </div>
         </div>
@@ -1092,6 +1238,7 @@ function updateCart(itemId, amount) {
     }
 
     const nextQuantity = (state.cart[itemId] ?? 0) + amount;
+    const stock = remainingStock(item.id);
     if (nextQuantity <= 0) {
         delete state.cart[itemId];
         if (state.cartNotes) {
@@ -1100,8 +1247,8 @@ function updateCart(itemId, amount) {
         }
         delete state.cartOptions[itemId];
         writeStorage(storageKeys.cartOptions, state.cartOptions);
-    } else if (itemCartQuantity(item.id) + amount > item.stock) {
-        showToast(`Stok ${item.name} hanya tersisa ${item.stock}.`);
+    } else if (amount > 0 && itemCartQuantity(item.id) + amount > stock) {
+        showToast(`Stok ${item.name} hanya tersisa ${stock} porsi.`);
         return;
     } else {
         state.cart[itemId] = nextQuantity;
@@ -1113,7 +1260,13 @@ function updateCart(itemId, amount) {
 
 function addSelectedItem() {
     const item = getMenuItem(state.selectedItem);
-    if (!item || item.stock < 1) {
+    if (!item) {
+        showToast('Menu tidak ditemukan.');
+        return;
+    }
+
+    const stock = remainingStock(item.id);
+    if (stock < 1) {
         showToast('Menu sedang habis.');
         return;
     }
@@ -1122,8 +1275,8 @@ function addSelectedItem() {
     const customization = item.customization ? state.selectedOption : '';
     const note = state.itemNote.trim();
     const lineId = cartLineId(item.id, customization, note);
-    if (itemCartQuantity(item.id) + quantity > item.stock) {
-        showToast(`Stok ${item.name} hanya tersisa ${item.stock}.`);
+    if (itemCartQuantity(item.id) + quantity > stock) {
+        showToast(`Stok ${item.name} hanya tersisa ${stock} porsi.`);
         return;
     }
 
@@ -1145,6 +1298,12 @@ function addSelectedItem() {
 function startCheckout() {
     if (cartCount() === 0) {
         showToast('Keranjang masih kosong.');
+        return;
+    }
+
+    const unavailableItem = menuItems.find((item) => itemCartQuantity(item.id) > remainingStock(item.id));
+    if (unavailableItem) {
+        showToast(`Stok ${unavailableItem.name} hanya tersisa ${remainingStock(unavailableItem.id)} porsi. Sesuaikan keranjangmu.`);
         return;
     }
 
@@ -1301,13 +1460,13 @@ root.addEventListener('click', (event) => {
         if (order) {
             order.items.forEach((entry) => {
                 const item = getMenuItem(entry.id);
-                if (item && item.stock > 0) {
+                if (item && remainingStock(item.id) > 0) {
                     const customization = item.customization
                         ? entry.customization ?? entry.spice ?? item.customization.default
                         : '';
                     const note = entry.note ?? '';
                     const lineId = cartLineId(item.id, customization, note);
-                    const availableStock = Math.max(0, item.stock - itemCartQuantity(item.id));
+                    const availableStock = Math.max(0, remainingStock(item.id) - itemCartQuantity(item.id));
                     const quantity = Math.min(availableStock, entry.quantity);
                     if (quantity > 0) {
                         state.cart[lineId] = (state.cart[lineId] ?? 0) + quantity;
@@ -1346,8 +1505,8 @@ root.addEventListener('click', (event) => {
             navigate('orders');
         } else if (action === 'quick-add') {
             const item = getMenuItem(state.selectedItem);
-            const remainingStock = item ? item.stock - itemCartQuantity(item.id) : 0;
-            state.selectedQuantity = Math.min(remainingStock, state.selectedQuantity + 1);
+            const availableQuantity = item ? remainingStock(item.id) - itemCartQuantity(item.id) : 0;
+            state.selectedQuantity = Math.min(availableQuantity, state.selectedQuantity + 1);
             render();
         } else if (action === 'quick-remove') {
             state.selectedQuantity = Math.max(0, state.selectedQuantity - 1);
