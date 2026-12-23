@@ -28,7 +28,7 @@ const menuItems = [
         stock: 5,
         eta: 12,
         description: 'Mi dengan ayam berbumbu dan sawi.',
-        image: '/images/menu/mie ayam.jpg',
+        image: '/images/menu/miyam.jpg',
         imageAlt: 'Semangkuk mie dengan ayam dan sayuran',
         reviewName: 'Raka',
         review: 'Ayamnya gurih dan porsinya pas.',
@@ -128,7 +128,7 @@ const menuItems = [
         stock: 6,
         eta: 15,
         description: 'Sate ayam bakar dengan bumbu kacang dan lontong.',
-        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=85',
+        image: '/images/menu/sate.jpg',
         imageAlt: 'Hidangan sate bakar dengan pelengkap',
         reviewName: 'Bima',
         review: 'Bumbunya gurih dan sate dibakar pas.',
@@ -219,9 +219,195 @@ const menuItems = [
             default: 'Normal',
         },
     },
+    {
+        id: 'air-putih',
+        name: 'Air Mineral',
+        seller: 'Kedai Segar',
+        category: 'Minuman',
+        price: 3000,
+        stock: 20,
+        eta: 2,
+        description: 'Air mineral dalam kemasan, disajikan dingin atau biasa.',
+        image: '/images/menu/aer.jpg',
+        imageAlt: 'Air mineral dalam botol',
+        reviewName: 'Ayu',
+        review: 'Dingin dan menyegarkan.',
+        rating: 5,
+        customization: {
+            label: 'Suhu minuman',
+            options: ['Biasa', 'Dingin'],
+            default: 'Dingin',
+        },
+    },
+    {
+        id: 'kopi-hitam',
+        name: 'Kopi Hitam',
+        seller: 'Kedai Senja',
+        category: 'Minuman',
+        price: 8000,
+        stock: 12,
+        eta: 5,
+        description: 'Kopi hitam seduh dengan aroma kuat dan rasa mantap.',
+        image: 'images/menu/kopi hitam.webp',
+        imageAlt: 'Secangkir kopi hitam',
+        reviewName: 'Rafi',
+        review: 'Aroma kopinya harum dan tidak terlalu asam.',
+        rating: 5,
+        customization: {
+            label: 'Pilihan gula',
+            options: ['Tanpa gula', 'Sedikit', 'Normal'],
+            default: 'Normal',
+        },
+    },
+    {
+        id: 'matcha',
+        name: 'Matcha Latte',
+        seller: 'Kedai Segar',
+        category: 'Minuman',
+        price: 14000,
+        stock: 8,
+        eta: 6,
+        description: 'Matcha lembut berpadu susu, tersedia dingin atau hangat.',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85',
+        imageAlt: 'Segelas matcha latte',
+        reviewName: 'Dita',
+        review: 'Rasa matchanya terasa dan manisnya pas.',
+        rating: 5,
+        customization: {
+            label: 'Suhu minuman',
+            options: ['Dingin', 'Hangat'],
+            default: 'Dingin',
+        },
+    },
+    {
+        id: 'rendang',
+        name: 'Rendang Sapi',
+        seller: 'Rumah Makan Minang',
+        category: 'Makanan',
+        price: 25000,
+        stock: 7,
+        eta: 20,
+        description: 'Daging sapi empuk dimasak lama dengan rempah khas Minang.',
+        image: '/images/menu/rendang.jpg',
+        imageAlt: 'Rendang sapi berbumbu dengan nasi',
+        reviewName: 'Dina',
+        review: 'Dagingnya empuk dan bumbunya meresap.',
+        rating: 5,
+        customization: {
+            label: 'Level pedas',
+            options: ['Tidak pedas', 'Sedang', 'Pedas'],
+            default: 'Sedang',
+        },
+    },
+    {
+        id: 'soto-ayam',
+        name: 'Soto Ayam',
+        seller: 'Warung Soto Pak Hadi',
+        category: 'Makanan',
+        price: 16000,
+        stock: 9,
+        eta: 12,
+        description: 'Soto ayam hangat dengan soun, telur, dan koya.',
+        image: '/images/menu/soto.webp',
+        imageAlt: 'Semangkuk soto ayam hangat',
+        reviewName: 'Raka',
+        review: 'Kuahnya gurih dan porsinya mengenyangkan.',
+        rating: 5,
+        customization: {
+            label: 'Tambahan',
+            options: ['Tanpa koya', 'Koya sedikit', 'Koya ekstra'],
+            default: 'Koya sedikit',
+        },
+    },
+    {
+        id: 'bakso',
+        name: 'Bakso Urat',
+        seller: 'Bakso Pak Kumis',
+        category: 'Makanan',
+        price: 15000,
+        stock: 10,
+        eta: 12,
+        description: 'Bakso urat kenyal dengan kuah kaldu dan mi.',
+        image: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=85',
+        imageAlt: 'Semangkuk bakso dengan mi dan kuah',
+        reviewName: 'Bima',
+        review: 'Baksonya terasa daging dan kuahnya sedap.',
+        rating: 5,
+        customization: {
+            label: 'Pilihan sambal',
+            options: ['Tanpa sambal', 'Sambal sedikit', 'Sambal banyak'],
+            default: 'Sambal sedikit',
+        },
+    },
+    {
+        id: 'pempek',
+        name: 'Pempek Kapal Selam',
+        seller: 'Pempek Palembang Bu Lia',
+        category: 'Snack',
+        price: 18000,
+        stock: 8,
+        eta: 15,
+        description: 'Pempek ikan isi telur dengan cuko khas Palembang.',
+        image: '/images/menu/pempek.webp',
+        imageAlt: 'Camilan goreng renyah',
+        reviewName: 'Ayu',
+        review: 'Cukonya mantap, pempeknya juga terasa ikannya.',
+        rating: 5,
+        customization: {
+            label: 'Level cuko',
+            options: ['Cuko sedikit', 'Cuko normal', 'Cuko ekstra'],
+            default: 'Cuko normal',
+        },
+    },
+    {
+        id: 'martabak-manis',
+        name: 'Martabak Manis',
+        seller: 'Martabak Bang Rudi',
+        category: 'Snack',
+        price: 22000,
+        stock: 6,
+        eta: 15,
+        description: 'Martabak tebal dan lembut dengan cokelat serta keju.',
+        image: '/images/menu/roti-bakar.jpg',
+        imageAlt: 'Roti panggang hangat',
+        reviewName: 'Nina',
+        review: 'Teksturnya lembut dengan isian yang melimpah.',
+        rating: 5,
+        customization: {
+            label: 'Topping',
+            options: ['Cokelat', 'Keju', 'Cokelat dan keju'],
+            default: 'Cokelat dan keju',
+        },
+    },
 ];
 
-const categories = ['Semua', 'Makanan', 'Minuman', 'Snack'];
+const categories = ['Semua', 'Favorit', 'Makanan', 'Minuman', 'Snack'];
+const homeAnnouncements = [
+    {
+        eyebrow: 'HANGAT DARI DAPUR PILIHAN',
+        title: 'Rasa rumahan,\nsiap menemani harimu.',
+        description: 'Pilih menu favoritmu dan pesan dengan mudah.',
+        image: getMenuItem('nasi-goreng').image,
+        category: 'Semua',
+        button: 'Jelajahi menu',
+    },
+    {
+        eyebrow: 'PILIHAN MINUMAN',
+        title: 'Teman segar\ndi setiap waktu.',
+        description: 'Temukan es teh, kopi, dan minuman lainnya.',
+        image: getMenuItem('es-teh').image,
+        category: 'Minuman',
+        button: 'Lihat minuman',
+    },
+    {
+        eyebrow: 'INFO MENU CAMILAN',
+        title: 'Camilan enak\nuntuk jeda harimu.',
+        description: 'Jelajahi camilan dari warung pilihan KanTen.',
+        image: getMenuItem('risol-mayo').image,
+        category: 'Snack',
+        button: 'Lihat camilan',
+    },
+];
 const storageKeys = {
     cart: 'kanten-app-cart-v2',
     cartNotes: 'kanten-app-cart-notes-v2',
@@ -229,9 +415,12 @@ const storageKeys = {
     legacyCartSpice: 'kanten-app-cart-spice-v1',
     orders: 'kanten-app-orders-v2',
     profile: 'kanten-app-profile-v2',
+    favorites: 'kanten-app-favorites-v1',
+    menuOverrides: 'kanten-app-menu-overrides-v1',
 };
 const root = document.querySelector('#app-root');
 const toastRegion = document.querySelector('#toast-region');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
 function updateCsrfToken(token) {
@@ -323,6 +512,11 @@ const state = {
     activeTab: 'Beranda',
     category: 'Semua',
     search: '',
+    sort: 'Rekomendasi',
+    homeSlide: 0,
+    favorites: readStorage(storageKeys.favorites, []).filter((id) =>
+        typeof id === 'string' && menuItems.some((item) => item.id === id)
+    ),
     selectedItem: null,
     selectedQuantity: 0,
     selectedOption: '',
@@ -397,13 +591,19 @@ function remainingStock(itemId) {
         return 0;
     }
 
+    const override = readStorage(storageKeys.menuOverrides, {})[itemId];
+    if (override?.available === false) {
+        return 0;
+    }
+
+    const baseStock = Number.isInteger(override?.stock) ? override.stock : item.stock;
     const soldQuantity = state.orders.reduce((total, order) => (
         total + order.items.reduce((orderTotal, entry) => (
             entry.id === itemId ? orderTotal + entry.quantity : orderTotal
         ), 0)
     ), 0);
 
-    return Math.max(0, item.stock - soldQuantity);
+    return Math.max(0, baseStock - soldQuantity);
 }
 
 function cartCount() {
@@ -534,9 +734,13 @@ function menuCard(item) {
     const stock = remainingStock(item.id);
     const soldOut = stock === 0;
     const availability = stock > 0 ? `${stock} porsi tersedia` : 'Habis';
+    const isFavorite = state.favorites.includes(item.id);
 
     return `
         <article class="food-card${soldOut ? ' is-sold-out' : ''}">
+            <button class="favorite-button${isFavorite ? ' is-active' : ''}" type="button" data-favorite="${item.id}" aria-pressed="${isFavorite}" aria-label="${isFavorite ? 'Hapus' : 'Tambahkan'} ${escapeHtml(item.name)} ${isFavorite ? 'dari' : 'ke'} favorit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+            </button>
             <button class="food-card-image-button" type="button" data-item="${item.id}" aria-label="Lihat ${escapeHtml(item.name)}">
                 <img src="${item.image}" alt="${escapeHtml(item.imageAlt)}" loading="lazy">
                 <span class="menu-image-badge${soldOut ? ' is-sold-out' : ''}">${soldOut ? 'Stok habis' : 'Menu tersedia'}</span>
@@ -558,9 +762,25 @@ function menuCard(item) {
 
 function renderHome() {
     const visibleItems = menuItems.filter((item) => {
-        const matchesCategory = state.category === 'Semua' || item.category === state.category;
+        const matchesCategory = state.category === 'Semua'
+            || (state.category === 'Favorit' && state.favorites.includes(item.id))
+            || item.category === state.category;
         const matchesSearch = `${item.name} ${item.seller}`.toLocaleLowerCase('id-ID').includes(state.search.toLocaleLowerCase('id-ID'));
         return matchesCategory && matchesSearch;
+    }).sort((first, second) => {
+        if (state.sort === 'Termurah') {
+            return first.price - second.price;
+        }
+        if (state.sort === 'Termahal') {
+            return second.price - first.price;
+        }
+        if (state.sort === 'Rating terbaik') {
+            return Number(menuRating(second).average) - Number(menuRating(first).average);
+        }
+        if (state.sort === 'Siap tercepat') {
+            return first.eta - second.eta;
+        }
+        return 0;
     });
 
     return `
@@ -570,16 +790,29 @@ function renderHome() {
                 <div class="welcome-copy"><small>Selamat datang kembali,</small><strong>${escapeHtml(state.profile.name || 'Alya Pratama')}</strong></div>
                 <button class="profile-avatar" type="button" data-tab="Profil" aria-label="Buka profil">${escapeHtml((state.profile.name || 'A').charAt(0).toUpperCase())}</button>
             </div>
-            <section class="home-hero" aria-label="Pilihan menu rumahan">
-                <img src="${menuItems[0].image}" alt="" fetchpriority="high">
-                <div class="home-hero-content">
-                    <span class="home-hero-eyebrow">HANGAT DARI DAPUR PILIHAN</span>
-                    <h1>Rasa rumahan,<br>siap menemani harimu.</h1>
-                    <p>Pilih menu favoritmu dan pesan dengan mudah.</p>
-                    <button class="home-hero-button" type="button" data-action="scroll-menu">Jelajahi menu <span aria-hidden="true">→</span></button>
+            <section class="home-carousel" data-home-carousel role="region" aria-roledescription="carousel" aria-label="Pengumuman KanTen">
+                <div class="home-carousel-track" style="transform: translateX(-${state.homeSlide * 100}%)">
+                    ${homeAnnouncements.map((announcement, index) => `
+                        <article class="home-hero" role="group" aria-roledescription="slide" aria-label="${index + 1} dari ${homeAnnouncements.length}" aria-hidden="${index !== state.homeSlide}"${index !== state.homeSlide ? ' inert' : ''}>
+                            <img src="${announcement.image}" alt="" ${index === state.homeSlide ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false">
+                            <div class="home-hero-content">
+                                <span class="home-hero-eyebrow">${escapeHtml(announcement.eyebrow)}</span>
+                                <h1>${escapeHtml(announcement.title)}</h1>
+                                <p>${escapeHtml(announcement.description)}</p>
+                                <button class="home-hero-button" type="button" data-announcement-category="${announcement.category}">${escapeHtml(announcement.button)} <span aria-hidden="true">→</span></button>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+                <div class="home-carousel-controls" role="group" aria-label="Kontrol pengumuman">
+                    <div class="home-carousel-dots" role="group" aria-label="Pilih pengumuman">
+                        ${homeAnnouncements.map((announcement, index) => `
+                            <button class="home-carousel-dot${index === state.homeSlide ? ' is-active' : ''}" type="button" data-carousel-index="${index}" aria-label="Tampilkan pengumuman ${index + 1}: ${escapeHtml(announcement.eyebrow)}" aria-current="${index === state.homeSlide ? 'true' : 'false'}"></button>
+                        `).join('')}
+                    </div>
                 </div>
             </section>
-            <label class="search-field">${icon('search')}<input type="search" data-search placeholder="Cari makanan atau warung" value="${escapeHtml(state.search)}" aria-label="Cari makanan atau warung"></label>
+            <div class="search-field">${icon('search')}<input type="search" data-search placeholder="Cari makanan atau warung" value="${escapeHtml(state.search)}" aria-label="Cari makanan atau warung">${state.search ? '<button class="search-clear" type="button" data-action="clear-search" aria-label="Hapus pencarian">×</button>' : ''}</div>
             <span class="field-label">Jelajahi kategori</span>
             <div class="category-row">${categories.map((category) => `
                 <button class="category-chip${state.category === category ? ' is-active' : ''}" type="button" data-category="${category}">${category}</button>
@@ -588,10 +821,52 @@ function renderHome() {
                 <div><h2 class="catalogue-title">Menu pilihan</h2><p>Temukan hidangan favorit dari warung pilihan.</p></div>
                 <span>${visibleItems.length} menu</span>
             </div>
-            <div class="food-grid">${visibleItems.length ? visibleItems.map(menuCard).join('') : '<p class="empty-list">Menu tidak ditemukan.</p>'}</div>
+            <div class="catalogue-toolbar">
+                <span>Urutkan</span>
+                <select class="catalogue-sort" data-sort aria-label="Urutkan menu">
+                    ${['Rekomendasi', 'Termurah', 'Termahal', 'Rating terbaik', 'Siap tercepat'].map((option) =>
+                        `<option${state.sort === option ? ' selected' : ''}>${option}</option>`
+                    ).join('')}
+                </select>
+            </div>
+            <div class="food-grid">${visibleItems.length ? visibleItems.map(menuCard).join('') : `
+                <div class="empty-list">
+                    <span class="empty-icon">${icon('search')}</span>
+                    <strong>${state.search ? 'Menu tidak ditemukan' : state.category === 'Favorit' ? 'Belum ada menu favorit' : 'Menu tidak ditemukan'}</strong>
+                    <p>${state.category === 'Favorit' && !state.search ? 'Tekan ikon hati pada menu untuk menyimpannya di sini.' : 'Coba kata kunci lain atau reset filter pencarian.'}</p>
+                    <button class="secondary-button" type="button" data-action="reset-menu-filters">Reset filter</button>
+                </div>
+            `}</div>
         </section>
         ${bottomNav('Beranda')}
     `;
+}
+
+function setHomeSlide(index) {
+    state.homeSlide = (index + homeAnnouncements.length) % homeAnnouncements.length;
+
+    const carousel = root.querySelector('[data-home-carousel]');
+    if (!carousel) {
+        render();
+        return;
+    }
+
+    carousel.querySelector('.home-carousel-track').style.transform = `translateX(-${state.homeSlide * 100}%)`;
+    carousel.querySelectorAll('.home-hero').forEach((slide, slideIndex) => {
+        const isActive = slideIndex === state.homeSlide;
+        slide.setAttribute('aria-hidden', String(!isActive));
+        slide.inert = !isActive;
+        if (isActive) {
+            const image = slide.querySelector('img');
+            image.loading = 'eager';
+            image.fetchPriority = 'high';
+        }
+    });
+    carousel.querySelectorAll('[data-carousel-index]').forEach((dot, dotIndex) => {
+        const isActive = dotIndex === state.homeSlide;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-current', String(isActive));
+    });
 }
 
 function renderDetail() {
@@ -1035,7 +1310,7 @@ function renderEditProfile() {
                         <input class="form-input" id="profile-phone" name="phone" type="tel" value="${escapeHtml(state.profile.phone)}" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
                     </div>
                 </div>
-                <div class="sticky-bottom-action edit-profile-action"><button class="primary-button full-width" type="submit">Simpan perubahan</button></div>
+                <button class="primary-button edit-profile-submit" type="submit">Simpan perubahan</button>
             </form>
         </section>
     `;
@@ -1067,7 +1342,7 @@ function renderLogin() {
                     <button class="forgot-link" type="button" data-action="forgot-password">Lupa password?</button>
                     <button class="primary-button full-width login-primary" type="submit" ${state.loginPending ? 'disabled' : ''}>${state.loginPending ? 'Memeriksa...' : 'Masuk'}</button>
                 </form>
-                <p class="demo-login-note">Masuk dengan akun KanTen yang telah diberikan.</p>
+                <p class="demo-login-note">Masuk dengan menggunakan NIM/NIP</p>
             </div>
         </section>
     `;
@@ -1367,6 +1642,43 @@ root.addEventListener('click', (event) => {
         return;
     }
 
+    if (target.matches('[data-carousel-index]')) {
+        const slideIndex = Number(target.dataset.carouselIndex);
+        if (Number.isInteger(slideIndex) && slideIndex >= 0 && slideIndex < homeAnnouncements.length) {
+            setHomeSlide(slideIndex);
+        }
+        return;
+    }
+
+    if (target.matches('[data-announcement-category]')) {
+        state.category = target.dataset.announcementCategory;
+        state.search = '';
+        render();
+        window.requestAnimationFrame(() => {
+            document.querySelector('#catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return;
+    }
+
+    if (target.matches('[data-favorite]')) {
+        const itemId = target.dataset.favorite;
+        const item = getMenuItem(itemId);
+        if (!item) {
+            return;
+        }
+
+        if (state.favorites.includes(itemId)) {
+            state.favorites = state.favorites.filter((id) => id !== itemId);
+            showToast(`${item.name} dihapus dari favorit.`);
+        } else {
+            state.favorites = [...state.favorites, itemId];
+            showToast(`${item.name} ditambahkan ke favorit.`);
+        }
+        writeStorage(storageKeys.favorites, state.favorites);
+        render();
+        return;
+    }
+
     if (target.matches('[data-tab]')) {
         const tab = target.dataset.tab;
         state.activeTab = tab;
@@ -1501,6 +1813,15 @@ root.addEventListener('click', (event) => {
             navigate('home');
         } else if (action === 'scroll-menu') {
             document.querySelector('#catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (action === 'clear-search') {
+            state.search = '';
+            render();
+            window.requestAnimationFrame(() => document.querySelector('[data-search]')?.focus());
+        } else if (action === 'reset-menu-filters') {
+            state.category = 'Semua';
+            state.search = '';
+            state.sort = 'Rekomendasi';
+            render();
         } else if (action === 'go-orders') {
             state.activeTab = 'Pesanan';
             state.filterStatus = 'Semua';
@@ -1610,6 +1931,49 @@ function submitReview() {
     navigate('reviewSuccess');
 }
 
+let carouselSwipeStart = null;
+root.addEventListener('pointerdown', (event) => {
+    const carousel = event.target instanceof Element
+        ? event.target.closest('[data-home-carousel]')
+        : null;
+    if (!carousel || event.target.closest('button') || event.button !== 0) {
+        return;
+    }
+
+    carouselSwipeStart = {
+        x: event.clientX,
+        y: event.clientY,
+        pointerId: event.pointerId,
+        carousel,
+    };
+    carousel.classList.add('is-dragging');
+    carousel.setPointerCapture(event.pointerId);
+});
+
+root.addEventListener('pointerup', (event) => {
+    if (!carouselSwipeStart || event.pointerId !== carouselSwipeStart.pointerId) {
+        return;
+    }
+
+    const swipe = carouselSwipeStart;
+    carouselSwipeStart = null;
+    swipe.carousel.classList.remove('is-dragging');
+
+    const horizontalDistance = event.clientX - swipe.x;
+    const verticalDistance = event.clientY - swipe.y;
+
+    if (Math.abs(horizontalDistance) < 45 || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)) {
+        return;
+    }
+
+    setHomeSlide(state.homeSlide + (horizontalDistance < 0 ? 1 : -1));
+});
+
+root.addEventListener('pointercancel', () => {
+    carouselSwipeStart?.carousel.classList.remove('is-dragging');
+    carouselSwipeStart = null;
+});
+
 root.addEventListener('input', (event) => {
     if (event.target.matches('[data-search]')) {
         const cursor = event.target.selectionStart;
@@ -1626,6 +1990,13 @@ root.addEventListener('input', (event) => {
         state.loginNim = event.target.value;
     } else if (event.target.matches('#login-password')) {
         state.loginPassword = event.target.value;
+    }
+});
+
+root.addEventListener('change', (event) => {
+    if (event.target.matches('[data-sort]')) {
+        state.sort = event.target.value;
+        render();
     }
 });
 
@@ -1670,9 +2041,42 @@ window.addEventListener('keydown', (event) => {
     }
 });
 
+window.addEventListener('storage', (event) => {
+    if (event.key === storageKeys.orders) {
+        const updatedOrders = readStorage(storageKeys.orders, []);
+        state.orders = Array.isArray(updatedOrders) ? updatedOrders.filter(validOrder) : [];
+
+        if (['home', 'detail', 'cart', 'orders', 'orderDetail'].includes(state.view)) {
+            render();
+        }
+    } else if (event.key === storageKeys.menuOverrides) {
+        if (['home', 'detail', 'cart'].includes(state.view)) {
+            render();
+        }
+    }
+});
+
 state.cartNotes = readStorage(storageKeys.cartNotes, {});
 state.cartOptions = validCartOptions(readStorage(
     storageKeys.cartOptions,
     readStorage(storageKeys.legacyCartSpice, {}),
 ));
 render();
+
+window.setInterval(() => {
+    if (prefersReducedMotion || state.view !== 'home' || document.hidden || carouselSwipeStart) {
+        return;
+    }
+
+    const carousel = root.querySelector('[data-home-carousel]');
+    if (!carousel || carousel.matches(':hover') || carousel.contains(document.activeElement)) {
+        return;
+    }
+
+    const bounds = carousel.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
+        return;
+    }
+
+    setHomeSlide(state.homeSlide + 1);
+}, 5000);

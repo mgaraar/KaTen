@@ -13,3 +13,7 @@ Route::post('/demo-login', [DemoSessionController::class, 'store'])
 
 Route::post('/demo-logout', [DemoSessionController::class, 'destroy'])
     ->name('demo.logout');
+
+Route::get('/admin', function () {
+    return view('seller-admin');
+})->name('seller.admin');
